@@ -4,9 +4,13 @@
  */
 package app;
 import conexion.ConexionBD;
+import dao.BibliotecarioDAO;
 import java.sql.Connection;
 import dao.EstudianteDAO;
+import dao.LibroFisicoDAO;
+import modelo.Bibliotecario;
 import modelo.Estudiante;
+import modelo.LibroFisico;
 
 /**
  *
@@ -22,13 +26,23 @@ public class PruebaConexion {
             System.out.println("error: "+e.getMessage());
         }
     
-    EstudianteDAO dao = new EstudianteDAO();
+   
+    LibroFisicoDAO dao = new LibroFisicoDAO();
+
+    LibroFisico libro = new LibroFisico(
+                0,
+                "Clean Code",
+                "Robert Martin",
+                "Programación",
+                "9780132350884",
+                2008,
+                true,
+                5,
+                "A-12"
+        );
+
+    dao.registrarLibroFisico(libro);
     
-    Estudiante estudiante = new Estudiante (0, "Jack","jack@utp.edu.pe","ingenieria");
-    
-    boolean registrado = dao.registrarEstudiante(estudiante);
-    
-        System.out.println(registrado ? "Registro Exitoso": "Error al registrar");
     
     }
     
