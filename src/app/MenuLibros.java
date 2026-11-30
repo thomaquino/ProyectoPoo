@@ -2,15 +2,20 @@
 package app;
 
 import java.util.Scanner;
+import dao.LibroFisicoDAO;
+import modelo.LibroFisico;
 
-/**
+/*
  *
  * @author jtcaq
  */
 public class MenuLibros {
     
+    private static final LibroFisicoDAO libroDAO = new LibroFisicoDAO();
+    
     public static void mostrar(Scanner sc){
-
+    
+    
         int opcion;
 
         do {
@@ -57,11 +62,31 @@ public class MenuLibros {
     }
     
     private static void registrarLibro(Scanner sc){
-        System.out.println("\n[Registrar Libro]");
+        
+        String titulo =Consola.leerTexto(sc,"Título: ");
+        String autor =Consola.leerTexto(sc,"Autor: ");
+        String categoria =Consola.leerTexto(sc,"Categoría: ");
+        String isbn =Consola.leerTexto(sc,"ISBN: ");
+        int anio =Consola.leerEnteroPositivo(sc,"Año de publicación: ");
+        int ejemplares = Consola.leerEnteroPositivo(sc,"Cantidad de ejemplares: ");
+        String ubicacion =Consola.leerTexto(sc,"Ubicación del estante: ");
+        
+        LibroFisico libro = new LibroFisico(0,titulo,autor,categoria,isbn,anio,
+                    true,ejemplares,ubicacion);
+
+    if (libroDAO.registrar(libro)) {
+
+        System.out.println("Libro registrado correctamente.");
+
+    } else {
+
+        System.out.println("No se pudo registrar el libro.");                       
+    }
+    
     }
     
     private static void buscarLibro(Scanner sc){
-        System.out.println("\n[Buscar Libro]");
+        int id = Consola.leerEnteroPositivo(sc,"ID del libro: ");
     }
     
     private static void listarLibros() {
