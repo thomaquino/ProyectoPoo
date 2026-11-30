@@ -1,5 +1,9 @@
 
 import app.Consola;
+import app.MenuAudiolibros;
+import app.MenuLibros;
+import app.MenuPrestamos;
+import app.MenuUsuarios;
 import java.util.Scanner;
 
 /**
@@ -18,19 +22,32 @@ public class SistemaBiblioteca {
                                 ===== SISTEMA DE BIBLIOTECA =====
 
                                 1. Gestionar Usuarios
-                                2. Gestionar Libros Físicos
+                                2. Gestionar Libros Fisicos
                                 3. Gestionar Audiolibros
-                                4. Gestionar Préstamos
+                                4. Gestionar Prestamos
                                 5. Reportes
 
                                 0. Salir
 
                                 """);
            
-           System.out.println("Selecciones una opcion: ");
            opcion = Consola.leerEntero(sc, "Selecciones una opcion: ");
+           
+           switch (opcion){
+               
+               case 1 -> MenuUsuarios.mostrar(sc);
+               case 2 -> MenuLibros.mostrar(sc);
+               case 3 -> MenuAudiolibros.mostrar(sc);
+               case 4 -> MenuPrestamos.mostrar(sc);
+               case 5 -> MenuReportes.mostrar(sc);
+               case 0 -> System.out.println("\nPrograma finalizado");
+               
+               default -> System.out.println("\nOpcion invalida");
+           }
 
-       }
+       } while (opcion !=0);
+       
+       sc.close();
     
     }
     
