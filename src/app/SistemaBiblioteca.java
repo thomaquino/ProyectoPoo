@@ -1,9 +1,5 @@
+package app;
 
-import app.Consola;
-import app.MenuAudiolibros;
-import app.MenuLibros;
-import app.MenuPrestamos;
-import app.MenuUsuarios;
 import java.util.Scanner;
 
 /**

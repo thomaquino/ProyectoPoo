@@ -85,13 +85,35 @@ public class UsuarioDAO {
     
     public boolean eliminarUsuario(int id){
         
-        String sql = "DELETE FROM usuario "+"WHERE id_usuario = ?";
+        String sqlEstudiante = "DELETE FROM estudiante WHERE usuario_id_usuario = ?";
+        String sqlBibliotecario = "DELETE FROM bibliotecario WHERE usuario_id_usuario = ?";
+        String sqlUsuario = "DELETE FROM usuario WHERE id_usuario = ?";
         
-        try(
-                Connection con = ConexionBD.conectar();
-                PreparedStatement ps = con.prepareStatement(sql)){
+        try(Connection con =ConexionBD.conectar()){
+
+            con.setAutoCommit(false);
+
+            try(PreparedStatement ps =con.prepareStatement(sqlEstudiante)){
+
                 ps.setInt(1, id);
-                return ps.executeUpdate() > 0;
+                ps.executeUpdate();
+            }
+
+            try(PreparedStatement ps =con.prepareStatement(sqlBibliotecario)){
+
+                ps.setInt(1, id);
+                ps.executeUpdate();
+            }
+
+            try(PreparedStatement ps =con.prepareStatement(sqlUsuario) ){
+
+                ps.setInt(1, id);
+                ps.executeUpdate();
+            }
+
+            con.commit();
+
+            return true;
             
         }catch (SQLException e) {
             System.out.println(e.getMessage());

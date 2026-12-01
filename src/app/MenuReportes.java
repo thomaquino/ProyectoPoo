@@ -1,7 +1,6 @@
 
 package app;
 
-import java.util.Scanner;
 import dao.LibroFisicoDAO;
 import dao.PrestamoDAO;
 import java.util.List;
