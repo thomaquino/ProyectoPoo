@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
+import modelo.Usuario;
 
 /**
  *
@@ -40,9 +41,9 @@ public class UsuarioDAO {
         
         String sql = "SELECT * FROM usuario "+"WHERE id_usuario = ?";
         
-        try (
-                Connection con = ConexionBD.conectar();
+        try (Connection con = ConexionBD.conectar();
                 PreparedStatement ps = con.prepareStatement(sql)) {
+            
             ps.setInt(1, id);
             
             ResultSet rs = ps.executeQuery();
@@ -50,7 +51,7 @@ public class UsuarioDAO {
             if(rs.next()){
                 
                 return rs.getString("nombre")+" - "+rs.getString("correo");
-                
+           
             }
         }catch (SQLException e){
             System.out.println(e.getMessage());
@@ -97,6 +98,37 @@ public class UsuarioDAO {
             
             return false;
         }
+    }
+    
+    public Usuario obtenerUsuario(int id) {
+
+        String sql = "SELECT * FROM usuario WHERE id_usuario = ?";
+
+        try (Connection con = ConexionBD.conectar();
+                PreparedStatement ps =con.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+
+            ResultSet rs =ps.executeQuery();
+
+            if (rs.next()) {
+
+                return new Usuario(rs.getInt("id_usuario"),rs.getString("nombre"),
+                        rs.getString("correo")) {
+
+                    @Override
+                    public String getTipoUsuario() {
+                        return "Usuario";
+                    }
+                };
+            }
+
+        } catch (SQLException e) {
+
+            System.out.println("Error al obtener usuario: "+e.getMessage());
+        }
+
+        return null;
     }
     
 }

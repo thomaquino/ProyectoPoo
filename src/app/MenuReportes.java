@@ -2,12 +2,25 @@
 package app;
 
 import java.util.Scanner;
+import dao.LibroFisicoDAO;
+import dao.PrestamoDAO;
+import java.util.List;
+import java.util.Scanner;
+import modelo.LibroFisico;
+import modelo.Prestamo;
+import servicio.BibliotecaService;
 
 /**
  *
  * @author jtcaq
  */
 public class MenuReportes {
+    
+    private static final BibliotecaService servicio = new BibliotecaService();
+
+    private static final LibroFisicoDAO libroDAO = new LibroFisicoDAO();
+
+    private static final PrestamoDAO prestamoDAO = new PrestamoDAO();
     
      public static void mostrar(Scanner sc){
 
@@ -53,20 +66,53 @@ public class MenuReportes {
 
     }
      
-     private static void contarLibrosDisponibles(){
-        System.out.println("\n[Contar Libros Disponibles]");
+    private static void contarLibrosDisponibles() {
+
+        List<LibroFisico> libros = libroDAO.listar();
+
+        long cantidad = servicio.contarLibrosDisponibles(libros);
+
+        System.out.println("\nLibros disponibles: "+ cantidad);
+
     }
 
-    private static void contarPrestamosActivos(){
-        System.out.println("\n[Contar Préstamos Activos]");
+    private static void contarPrestamosActivos() {
+
+        List<Prestamo> prestamos = prestamoDAO.listar();
+
+        long cantidad = servicio.contarPrestamosActivos(prestamos);
+
+        System.out.println("\nPrestamos activos: "+ cantidad);
+
     }
 
-    private static void mostrarLibrosDisponibles(){
-        System.out.println("\n[Mostrar Libros Disponibles]");
+    private static void mostrarLibrosDisponibles() {
+
+        List<LibroFisico> libros = libroDAO.listar();
+
+        List<LibroFisico> disponibles = servicio.obtenerLibrosDisponibles(libros);
+
+        System.out.println("===== LIBROS DISPONIBLES =====");
+
+        if(disponibles.isEmpty()){
+
+            System.out.println("No existen libros disponibles.");
+
+            return;
+        }
+
+        disponibles.forEach(System.out::println);
     }
 
-    private static void ordenarLibrosPorTitulo(){
-        System.out.println("\n[Ordenar Libros por Título]");
+    private static void ordenarLibrosPorTitulo() {
+
+        List<LibroFisico> libros = libroDAO.listar();
+
+        List<LibroFisico> ordenados = servicio.ordenarPorTitulo(libros);
+
+        System.out.println("===== LIBROS ORDENADOS =====");
+
+        ordenados.forEach(System.out::println);
     }
     
 }

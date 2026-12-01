@@ -2,14 +2,21 @@
 package app;
 
 import java.util.Scanner;
-
+import dao.AudioLibroDAO;
+import java.util.List;
+import java.util.Scanner;
+import modelo.AudioLibro;
 /**
  *
  * @author jtcaq
  */
 public class MenuAudiolibros {
     
+    private static final AudioLibroDAO audioDAO = new AudioLibroDAO();
+    
     public static void mostrar(Scanner sc){
+        
+        
 
         int opcion;
 
@@ -56,23 +63,116 @@ public class MenuAudiolibros {
     }
     
     private static void registrarAudiolibro(Scanner sc) {
-        System.out.println("\n[Registrar Audiolibro]");
-    }
+        
+        String titulo = Consola.leerTexto(sc, "Título: ");
+        String autor = Consola.leerTexto(sc,"Autor: ");
+        String categoria = Consola.leerTexto(sc,"Categoría: ");
+        String isbn =Consola.leerTexto(sc,"ISBN: ");
+        int anio =Consola.leerEnteroPositivo(sc,"Año de publicación: ");
+        int duracion =Consola.leerEnteroPositivo(sc,"Duración (minutos): ");
+        String narrador =Consola.leerTexto(sc,"Narrador: ");
+        String formato = Consola.leerTexto(sc,"Formato de audio: ");
+        
+        AudioLibro audio =
+            new AudioLibro(0,titulo,autor,categoria,isbn,anio,
+                    true,duracion,narrador,formato);
+        
+        if(audioDAO.registrar(audio)){
+
+        System.out.println("Audiolibro registrado correctamente.");
+
+        }else{
+
+        System.out.println("No se pudo registrar el audiolibro.");
+        
+        }      
+    }    
 
     private static void buscarAudiolibro(Scanner sc) {
-        System.out.println("\n[Buscar Audiolibro]");
+
+        int id =Consola.leerEnteroPositivo(sc,"ID del audiolibro: ");
+
+        AudioLibro audio =audioDAO.buscar(id);
+
+        if(audio != null){
+
+            System.out.println("===== AUDIOLIBRO ENCONTRADO =====");
+
+            System.out.println(audio);
+
+        }else{
+
+            System.out.println("Audiolibro no encontrado.");
+
+        }
     }
 
     private static void listarAudiolibros() {
-        System.out.println("\n[Listar Audiolibros]");
+
+        List<AudioLibro> audiolibros =audioDAO.listar();
+
+        System.out.println("===== LISTA DE AUDIOLIBROS =====");
+
+        if(audiolibros.isEmpty()){
+
+            System.out.println("No existen audiolibros registrados.");
+            return;
+        }
+        audiolibros.forEach(System.out::println);
     }
 
     private static void actualizarAudiolibro(Scanner sc) {
-        System.out.println("\n[Actualizar Audiolibro]");
+
+        int id = Consola.leerEnteroPositivo(sc,"ID del audiolibro: ");
+
+        AudioLibro audio = audioDAO.buscar(id);
+
+        if(audio == null){
+
+            System.out.println("Audiolibro no encontrado.");
+            return;
+        }
+
+        System.out.println(audio);
+
+        String titulo = Consola.leerTexto(sc,"Nuevo título: ");
+        String autor = Consola.leerTexto(sc,"Nuevo autor: ");
+        String categoria = Consola.leerTexto(sc,"Nueva categoría: ");
+        String isbn = Consola.leerTexto(sc,"Nuevo ISBN: ");
+        int anio = Consola.leerEnteroPositivo(sc,"Nuevo año: ");
+        int duracion = Consola.leerEnteroPositivo(sc,"Nueva duración: ");
+        String narrador = Consola.leerTexto(sc,"Nuevo narrador: ");
+        String formato = Consola.leerTexto(sc,"Nuevo formato: ");
+
+        AudioLibro actualizado = new AudioLibro(id,titulo,autor,categoria,isbn,
+                anio,true,duracion,narrador,formato);
+
+        if(audioDAO.actualizar(actualizado)){
+
+            System.out.println("Audiolibro actualizado.");
+
+        }else{
+
+            System.out.println("No se pudo actualizar.");
+
+        }
+
     }
 
     private static void eliminarAudiolibro(Scanner sc) {
-        System.out.println("\n[Eliminar Audiolibro]");
+
+        int id = Consola.leerEnteroPositivo(sc,"ID del audiolibro a eliminar: ");
+
+        if(audioDAO.eliminar(id)){
+
+            System.out.println("Audiolibro eliminado.");
+
+        }else{
+
+            System.out.println("No se pudo eliminar.");
+
+        }
+
     }
     
 }

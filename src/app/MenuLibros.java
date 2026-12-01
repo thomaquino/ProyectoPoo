@@ -136,8 +136,26 @@ public class MenuLibros {
         
         String titulo = Consola.leerTexto(sc,"Nuevo título: ");
         String autor = Consola.leerTexto(sc,"Nuevo autor: ");
+        String categoria = Consola.leerTexto(sc,"Nueva categoría: ");
         String isbn = Consola.leerTexto(sc,"Nuevo ISBN: ");
+        int anio = Consola.leerEnteroPositivo(sc,"Nuevo año: ");
+        int ejemplares = Consola.leerEnteroPositivo(sc,"Nueva cantidad: ");
+        String ubicacion =Consola.leerTexto(sc,"Nueva ubicación: ");
         
+        LibroFisico libroActualizado = new LibroFisico(
+                    id,titulo,autor,categoria,isbn,
+                    anio,true,ejemplares,ubicacion);
+        
+        if(libroDAO.actualizar(libroActualizado)){
+
+        System.out.println("Libro actualizado");
+
+        }else{
+
+        System.out.println(" No se pudo actualizar."               );
+
+    }
+
         
     }
     
