@@ -3,6 +3,7 @@ package app;
 
 import java.util.Scanner;
 import dao.LibroFisicoDAO;
+import java.util.List;
 import modelo.LibroFisico;
 
 /*
@@ -86,18 +87,71 @@ public class MenuLibros {
     }
     
     private static void buscarLibro(Scanner sc){
-        int id = Consola.leerEnteroPositivo(sc,"ID del libro: ");
+        
+        int id =Consola.leerEnteroPositivo(sc,"ID del libro: ");
+        
+        LibroFisico libro = libroDAO.buscar(id);
+        
+        if (libro != null) {
+
+        System.out.println("===== LIBRO ENCONTRADO =====");
+
+        System.out.println(libro);
+
+    } else {
+
+        System.out.println("Libro no encontrado.");
+    }
+           
     }
     
     private static void listarLibros() {
-        System.out.println("\n[Listar Libros]");
+        
+        List<LibroFisico> libros = libroDAO.listar();
+        
+        System.out.println("===== LISTA DE LIBROS =====");
+        
+        if(libros.isEmpty()){
+
+        System.out.println("No existen libros registrados.");
+
+        return;
+    }
+        libros.forEach(System.out::println);
     }
     
     private static void actualizarLibro(Scanner sc) {
-        System.out.println("\n[Actualizar Libro]");
+        
+        int id =Consola.leerEnteroPositivo(sc,"ID del libro: ");
+
+        LibroFisico libro = libroDAO.buscar(id);
+        
+        if(libro == null){
+            System.out.println("Libro no encontrado.");
+            return;
+        }  
+        System.out.println("Libro encontrado: ");
+        
+        System.out.println(libro);
+        
+        String titulo = Consola.leerTexto(sc,"Nuevo título: ");
+        String autor = Consola.leerTexto(sc,"Nuevo autor: ");
+        String isbn = Consola.leerTexto(sc,"Nuevo ISBN: ");
+        
+        
     }
     
     private static void eliminarLibro(Scanner sc) {
-        System.out.println("\n[Eliminar Libro]");
+        
+        int id = Consola.leerEnteroPositivo(sc,"ID del libro a eliminar: ");
+        
+        if(libroDAO.eliminar(id)){
+
+        System.out.println("Libro eliminado.");
+
+    }else{
+
+        System.out.println("No se pudo eliminar.");
+    }
     }
 }
