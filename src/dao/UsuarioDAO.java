@@ -19,28 +19,29 @@ public class UsuarioDAO {
         
         String sql = "SELECT * FROM usuario";
         
-        try (
-                Connection con = ConexionBD.conectar();
-                PreparedStatement ps = con.prepareStatement(sql);
-                ResultSet rs = ps.executeQuery()){
+        try (Connection con = ConexionBD.conectar();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery()){
+                
             while (rs.next()){
+                
                 usuarios.add(rs.getInt("id_usuario")+" - "+rs.getString("nombre")
-                +" - "+rs.getString("correo")
-                );
+                +" - "+rs.getString("correo"));
             }
+            
         }catch (SQLException e){
             System.out.println("Error al listar usuarios: "+ e.getMessage()) ;
         }
         
         return usuarios;
-    };
+    }
     
     public String buscarUsuario (int id){
         
-        String sql = "SELECT * FROM usuario "+"WHERE id_usuario = ?";
+        String sql = "SELECT * FROM usuario WHERE id_usuario = ?";
         
         try (Connection con = ConexionBD.conectar();
-                PreparedStatement ps = con.prepareStatement(sql)) {
+            PreparedStatement ps = con.prepareStatement(sql)){
             
             ps.setInt(1, id);
             
@@ -49,8 +50,8 @@ public class UsuarioDAO {
             if(rs.next()){
                 
                 return rs.getString("nombre")+" - "+rs.getString("correo");
-           
             }
+            
         }catch (SQLException e){
             System.out.println(e.getMessage());
         }
@@ -63,17 +64,16 @@ public class UsuarioDAO {
         
         String sql = "UPDATE usuario "+"SET nombre = ?, "+"correo = ? "+"WHERE id_usuario = ?";
         
-        try (
-                Connection con = ConexionBD.conectar();
-                PreparedStatement ps=con.prepareStatement(sql)){
-                ps.setString(1, nombre);
-                ps.setString(2, correo);
-                ps.setInt(3, id);
+        try (Connection con = ConexionBD.conectar();
+            PreparedStatement ps=con.prepareStatement(sql)){
             
-                return ps.executeUpdate()>0;
+            ps.setString(1, nombre);
+            ps.setString(2, correo);
+            ps.setInt(3, id);
+            
+            return ps.executeUpdate()>0;
             
         }catch (SQLException e){
-            
             System.out.println(e.getMessage());
             
             return false;
@@ -125,7 +125,7 @@ public class UsuarioDAO {
         String sql = "SELECT * FROM usuario WHERE id_usuario = ?";
 
         try (Connection con = ConexionBD.conectar();
-                PreparedStatement ps =con.prepareStatement(sql)) {
+            PreparedStatement ps =con.prepareStatement(sql)) {
 
             ps.setInt(1, id);
 

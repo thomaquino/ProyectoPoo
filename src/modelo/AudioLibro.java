@@ -17,8 +17,20 @@ public class AudioLibro extends MaterialBibliografico implements Reproducible {
                       String isbn, int anioPublicacion, boolean disponible, 
                       int duracionMinutos, String narrador, String formatoAudio) {
         super(id, titulo, autor, categoria, isbn, anioPublicacion, disponible);
+        
+        if(duracionMinutos <= 0){
+        throw new IllegalArgumentException("La duracion debe ser mayor que cero");
+        }
         this.duracionMinutos = duracionMinutos;
+        
+        if(narrador == null ||narrador.isBlank()){
+        throw new IllegalArgumentException("Debe indicar un narrador");
+        }
         this.narrador = narrador;
+        
+        if(formatoAudio == null ||formatoAudio.isBlank()){
+        throw new IllegalArgumentException("Debe indicar un formato");
+        }
         this.formatoAudio = formatoAudio;
     }
 
@@ -72,9 +84,6 @@ public class AudioLibro extends MaterialBibliografico implements Reproducible {
         return super.toString() + ", Narrador: "
             + narrador + ", Duración: " + duracionMinutos + " min" + ", Formato: "
             + formatoAudio;
-    }
-    
-    
-    
+    } 
     
 }
