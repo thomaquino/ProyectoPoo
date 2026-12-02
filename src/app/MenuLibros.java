@@ -1,3 +1,4 @@
+//@author Jack Thom Cama Aquino
 
 package app;
 
@@ -6,10 +7,6 @@ import dao.LibroFisicoDAO;
 import java.util.List;
 import modelo.LibroFisico;
 
-/*
- *
- * @author jtcaq
- */
 public class MenuLibros {
     
     private static final LibroFisicoDAO libroDAO = new LibroFisicoDAO();

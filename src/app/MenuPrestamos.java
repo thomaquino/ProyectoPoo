@@ -1,3 +1,4 @@
+//@author Jack Thom Cama Aquino
 
 package app;
 
@@ -13,10 +14,6 @@ import modelo.LibroFisico;
 import modelo.Prestamo;
 import modelo.Usuario;
 
-/**
- *
- * @author jtcaq
- */
 public class MenuPrestamos {
     
     private static final PrestamoDAO prestamoDAO = new PrestamoDAO();

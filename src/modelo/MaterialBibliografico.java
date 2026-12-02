@@ -1,10 +1,7 @@
+//@author Ramses zhores iturrizaga Acosta
 
 package modelo;
 
-/**
- *
- * @author Ramses zhores iturrizaga Acosta
- */
 public abstract class MaterialBibliografico {
     
     private int id;

@@ -1,9 +1,6 @@
+//@author Maricielo Isabel Diaz Morales
 
 package modelo;
-/**
- *
- * @author Maricielo Isabel Diaz Morales
- */
 
 public abstract class Usuario {
     private int id;
@@ -44,6 +41,5 @@ public abstract class Usuario {
     }
     
     public abstract String getTipoUsuario();
-    
     
 }

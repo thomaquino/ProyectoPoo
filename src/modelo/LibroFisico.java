@@ -1,11 +1,9 @@
+//@author Ramses zhores iturrizaga Acosta
 
 package modelo;
 
 import interfaces.Prestable;
-/**
- *
- * @author Ramses zhores iturrizaga Acosta
- */
+
 public class LibroFisico extends MaterialBibliografico implements Prestable {
     
     private int cantidadEjemplares;
@@ -25,7 +23,7 @@ public class LibroFisico extends MaterialBibliografico implements Prestable {
         this.cantidadEjemplares = cantidadEjemplares;
         
         if(ubicacionEstante == null || ubicacionEstante.isBlank()){
-        throw new IllegalArgumentException("Debe indicar una ubicación de estante");
+        throw new IllegalArgumentException("Debe indicar una ubicacion de estante");
         }
         this.ubicacionEstante = ubicacionEstante;
     }
@@ -50,7 +48,7 @@ public class LibroFisico extends MaterialBibliografico implements Prestable {
        
         if(ubicacionEstante == null|| ubicacionEstante.isBlank()){
 
-        throw new IllegalArgumentException("Debe indicar una ubicación de estante");
+        throw new IllegalArgumentException("Debe indicar una ubicacion de estante");
         }
         this.ubicacionEstante = ubicacionEstante;
     }

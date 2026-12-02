@@ -1,15 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+//@author Flor Karina Garcia Rojas
+
 package modelo;
 
 import java.time.LocalDate;
 
-/**
- *
- * @author Flor Karina Garcia Rojas
- */
 public class Prestamo {
     
     private int idPrestamo;

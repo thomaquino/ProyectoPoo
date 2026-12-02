@@ -1,3 +1,4 @@
+//@author Jack Thom Cama Aquino
 
 package app;
 
@@ -8,10 +9,6 @@ import java.util.Scanner;
 import modelo.Bibliotecario;
 import modelo.Estudiante;
 
-/**
- *
- * @author jtcaq
- */
 public class MenuUsuarios {
     
     private static final UsuarioDAO usuarioDAO = new UsuarioDAO();

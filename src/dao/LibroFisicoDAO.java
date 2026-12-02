@@ -1,7 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+//@author Flor Karina Garcia Rojas
+
 package dao;
 
 import conexion.ConexionBD;
@@ -14,10 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 import modelo.LibroFisico;
 
-/**
- *
- * @author jtcaq
- */
 public class LibroFisicoDAO implements CrudDAO<LibroFisico> {
 
     @Override

@@ -1,12 +1,9 @@
+//@author Ramses zhores iturrizaga Acosta
 
 package modelo;
 
 import interfaces.Reproducible;
 
-/**
- *
- * @author Ramses zhores iturrizaga Acosta 
- */
 public class AudioLibro extends MaterialBibliografico implements Reproducible {
     
     private int duracionMinutos;
@@ -32,7 +29,7 @@ public class AudioLibro extends MaterialBibliografico implements Reproducible {
     public void setDuracionMinutos(int duracionMinutos) {
         
         if(duracionMinutos <= 0){
-        throw new IllegalArgumentException("La duración debe ser mayor que cero");
+        throw new IllegalArgumentException("La duracion debe ser mayor que cero");
         }
         this.duracionMinutos = duracionMinutos;
     }

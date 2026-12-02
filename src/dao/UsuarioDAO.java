@@ -1,3 +1,4 @@
+//@author Maricielo Isabel Diaz Morales
 
 package dao;
 
@@ -10,10 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import modelo.Usuario;
 
-/**
- *
- * @author jtcaq
- */
+
 public class UsuarioDAO {
     
     public List<String> listarUsuarios(){

@@ -1,3 +1,4 @@
+//@author Jack Thom Cama Aquino
 
 package app;
 
@@ -9,10 +10,6 @@ import modelo.LibroFisico;
 import modelo.Prestamo;
 import servicio.BibliotecaService;
 
-/**
- *
- * @author jtcaq
- */
 public class MenuReportes {
     
     private static final BibliotecaService servicio = new BibliotecaService();

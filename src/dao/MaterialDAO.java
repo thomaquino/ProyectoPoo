@@ -1,7 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+//@author Ramses Zhores Iturrizaga Acosta
+
 package dao;
 
 import conexion.ConexionBD;
@@ -12,10 +10,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- *
- * @author jtcaq
- */
 public class MaterialDAO {
     
     public List<String> listarMateriales(){

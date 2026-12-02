@@ -1,11 +1,9 @@
+//@author Jack Thom Cama Aquino
+
 package app;
 
 import java.util.Scanner;
 
-/**
- *
- * @author jtcaq
- */
 public class SistemaBiblioteca {
     public static void main(String[] args){
         

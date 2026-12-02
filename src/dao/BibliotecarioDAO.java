@@ -1,8 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+//@author Jack Thom Cama Aquino
+
 package dao;
+
 import conexion.ConexionBD;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,10 +10,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import modelo.Bibliotecario;
 
-/**
- *
- * @author jtcaq
- */
 public class BibliotecarioDAO {
     
     public boolean registrarBibliotecario(Bibliotecario bibliotecario){

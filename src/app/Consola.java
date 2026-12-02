@@ -1,11 +1,9 @@
+//@author Jack Thom Cama Aquino
+
 package app;
 
 import java.util.Scanner;
 
-/**
- *
- * @author jtcaq
- */
 public class Consola {
     
     public static int leerEntero(Scanner sc, String mensaje){

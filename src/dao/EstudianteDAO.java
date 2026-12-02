@@ -1,3 +1,4 @@
+//@author Jack Thom Cama Aquino
 
 package dao;
 
@@ -9,10 +10,6 @@ import java.sql.Statement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-/**
- *
- * @author Flor Karina Garcia Rojas	
- */
 public class EstudianteDAO {
     
     public boolean registrarEstudiante(Estudiante estudiante){

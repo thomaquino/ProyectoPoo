@@ -1,3 +1,4 @@
+//@author Jack Thom Cama Aquino
 
 package app;
 
@@ -6,10 +7,7 @@ import dao.AudioLibroDAO;
 import java.util.List;
 import java.util.Scanner;
 import modelo.AudioLibro;
-/**
- *
- * @author jtcaq
- */
+
 public class MenuAudiolibros {
     
     private static final AudioLibroDAO audioDAO = new AudioLibroDAO();

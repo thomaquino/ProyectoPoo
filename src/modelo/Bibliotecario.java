@@ -1,10 +1,7 @@
+//@author Maricielo Isabel Diaz Morales
 
 package modelo;
 
-/**
- *
- * @author Maricielo Isabel Diaz Morales
- */
 public class Bibliotecario extends Usuario {
     
     private String area;
@@ -29,6 +26,5 @@ public class Bibliotecario extends Usuario {
     public String getTipoUsuario() {
         return "Bibliotecario";
     }
-    
-    
+   
 }

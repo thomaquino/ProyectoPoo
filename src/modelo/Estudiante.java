@@ -1,10 +1,7 @@
+//@author Maricielo Isabel Diaz Morales
 
 package modelo;
 
-/**
- *
- * @author Maricielo Isabel Diaz Morales
- */
 public class Estudiante extends Usuario {
     
     private String carrera;
